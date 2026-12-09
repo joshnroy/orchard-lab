@@ -158,7 +158,7 @@ def build_table(games):
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
     # The paper currently uses a TODO caption; DRAFT_CAPTION holds the earlier draft.
-    lines.append(r"\caption{TODO}")
+    lines.append(r"\caption{\ainote{TODO: fill in caption}}")
     lines.append(r"\label{tab:results}")
     lines.append(r"\end{table*}")
     return "\n".join(lines) + "\n"
