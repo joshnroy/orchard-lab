@@ -55,11 +55,8 @@ def panel_title(x, y, num, title):
 
 
 def button_crop(x0, x1):
-    """Grey-scale crop of one action button from the game screenshot.
-
-    Converted to grey so the action buttons don't borrow player colours.
-    """
-    img = Image.open(SCREENSHOT).convert("L")
+    """Colour crop of one action button from the game screenshot."""
+    img = Image.open(SCREENSHOT).convert("RGB")
     crop = img.crop((x0, 858, x1, 1002))
     return np.asarray(crop)
 
@@ -81,16 +78,16 @@ for x0, x1 in (P1, P2, P3):
 # 1 Start
 x = P1[0] + 0.08
 panel_title(x, TITLE_Y, 1, "Start")
-text(x, TITLE_Y - 0.25, "20 apples", size=FS_BODY + 0.5, weight="bold")
+text(x, TITLE_Y - 0.25, "20 apples", size=FS_BODY + 0.5, weight="bold", color=palette.ACTION_COLOR["defend"])
 text(x, TITLE_Y - 0.42, "seen by the player", size=FS_SMALL, color=palette.MUTED, style="italic")
 
 hx0, hx1 = P1[0] + 0.06, P1[1] - 0.06
 hy0, hy1 = TOP_Y0 + 0.07, TITLE_Y - 0.58
-box(hx0, hy0, hx1 - hx0, hy1 - hy0, fill=palette.HIDDEN_FILL, edge=palette.PANEL_EDGE, r=0.04)
+box(hx0, hy0, hx1 - hx0, hy1 - hy0, fill=palette.GAME_PAPER, edge=palette.GAME_WOOD, lw=0.7, r=0.04)
 # "hidden" tag on the box's top edge
 tag_w = 0.40
-box(hx1 - tag_w - 0.05, hy1 - 0.07, tag_w, 0.14, fill=palette.MUTED, edge=palette.MUTED, r=0.03, z=4)
-text(hx1 - tag_w / 2 - 0.05, hy1, "hidden", size=6.5, color=palette.PANEL_FILL, ha="center", z=6)
+box(hx1 - tag_w - 0.05, hy1 - 0.07, tag_w, 0.14, fill=palette.GAME_WOOD, edge=palette.GAME_WOOD, r=0.03, z=4)
+text(hx1 - tag_w / 2 - 0.05, hy1, "hidden", size=6.5, color="white", ha="center", z=6)
 
 lx = hx0 + 0.06
 rows = [
@@ -111,14 +108,14 @@ x = P2[0] + 0.08
 panel_title(x, TITLE_Y, 2, "Each day, choose one action")
 
 actions = [
-    dict(name="Practice", btn=(10, 285),
+    dict(key="practice", name="Practice", btn=(10, 285),
          cost="1 apple", skill=r"$k \leftarrow \min(1,\, k{+}\mathit{lr})$", obs="nothing"),
-    dict(name="Mock review ($m$)", btn=(303, 578),
+    dict(key="review", name="Mock review ($m$)", btn=(303, 578),
          cost=r"$m$ apples", skill="unchanged",
          obs=r"# clean of $m$" + "\n" + r"$\sim \mathrm{Bin}(m, k)$"),
-    dict(name="Ask for a demo", btn=(596, 871),
+    dict(key="demo", name="Ask for a demo", btn=(596, 871),
          cost="2 apples", skill=r"$k \leftarrow \min(1,\, k{+}b\,\mathit{lr})$", obs="nothing"),
-    dict(name="Defend thesis", btn=(888, 1163),
+    dict(key="defend", name="Defend thesis", btn=(888, 1163),
          cost="all left", skill="game ends", obs="# clean cuts\n(the score)"),
 ]
 
@@ -141,21 +138,22 @@ for i, a in enumerate(actions):
     x0 = bx0 + i * (bw + gap)
     cx = x0 + bw / 2
     centers.append(cx)
-    ax.imshow(button_crop(*a["btn"]), cmap="gray", vmin=-70, vmax=255,
+    ax.imshow(button_crop(*a["btn"]),
               extent=(x0, x0 + bw, btn_y0, btn_y1), zorder=2, interpolation="lanczos")
     box(x0, btn_y0, bw, btn_h, edge=palette.PANEL_EDGE, lw=0.4, r=0.0, z=3)
     is_review = i == 1
-    box(x0, ob_y0, bw, ob_y1 - ob_y0, fill=palette.PANEL_FILL,
-        edge=palette.INK if is_review else palette.PANEL_EDGE, lw=0.9 if is_review else 0.6)
-    text(cx, row_y["name"], a["name"], weight="bold", ha="center")
-    ax.plot([x0 + 0.05, x0 + bw - 0.05], [row_y["name"] - 0.09] * 2, color=palette.PANEL_EDGE, lw=0.4, zorder=4)
+    col = palette.ACTION_COLOR[a["key"]]
+    box(x0, ob_y0, bw, ob_y1 - ob_y0, fill=palette.ACTION_TINT[a["key"]],
+        edge=col, lw=1.3 if is_review else 0.8)
+    text(cx, row_y["name"], a["name"], weight="bold", ha="center", color=col)
+    ax.plot([x0 + 0.05, x0 + bw - 0.05], [row_y["name"] - 0.09] * 2, color=col, lw=0.4, zorder=4)
     text(cx, row_y["cost"], a["cost"], ha="center", size=FS_SMALL + 0.3)
     text(cx, row_y["skill"], a["skill"], ha="center", size=FS_SMALL + 0.3)
     text(cx, row_y["obs"], a["obs"], ha="center", size=FS_SMALL + 0.3, linespacing=1.0)
 
 # review: the only informative action
 text(centers[1], ob_y0 + 0.11, "the only action that\ngives information", size=6.5, va="center", linespacing=1.05, ha="center",
-     style="italic", color=palette.INK)
+     style="italic", color=palette.ACTION_COLOR["review"])
 
 # loop: practice / review / demo -> next day
 loop_y = TOP_Y0 + 0.12
@@ -171,8 +169,8 @@ text((centers[0] + centers[1]) / 2, loop_y + 0.065, "next day",
 arrow((P1[1] + 0.005, row_y["name"]), (P2[0] - 0.005, row_y["name"]), color=palette.INK, lw=0.9)
 # defend -> panel 3
 dx = centers[3]
-arrow((dx, ob_y0), (dx, loop_y), color=palette.INK, lw=0.9, style="-")
-arrow((dx, loop_y), (P3[0] - 0.005, loop_y), color=palette.INK, lw=0.9)
+arrow((dx, ob_y0), (dx, loop_y), color=palette.ACTION_COLOR["defend"], lw=0.9, style="-")
+arrow((dx, loop_y), (P3[0] - 0.005, loop_y), color=palette.ACTION_COLOR["defend"], lw=0.9)
 
 # ---------------------------------------------------------------------------
 # 3 Score

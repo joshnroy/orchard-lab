@@ -39,6 +39,25 @@ PANEL_EDGE = "#9A9A9A"
 PANEL_FILL = "#F7F7F7"
 HIDDEN_FILL = "#E6E6E6"   # hidden quantities (like shaded nodes in a graphical model)
 
+# --- game colours, for diagrams of the game only --------------------------------
+# The game's own button colours (index.html). Used to colour the four actions in
+# the flowchart so it matches the screenshot; never used for players in plots.
+ACTION_COLOR = {
+    "practice": "#8B5A2B",   # wood
+    "review": "#3A6EA8",
+    "demo": "#7A55A8",
+    "defend": "#B03A26",
+}
+ACTION_TINT = {              # light fills behind each action's box
+    "practice": "#F3E6D6",
+    "review": "#E3ECF6",
+    "demo": "#EEE7F6",
+    "defend": "#F7E3DF",
+}
+GAME_PAPER = "#FBEFCB"       # the game's notebook paper, for the hidden-settings box
+GAME_WOOD = "#8B5A2B"
+GAME_GRASS = "#3F8F4A"
+
 # CogSci column width is 3.33 in; full text width is 7.0 in.
 COL_W = 3.33
 FULL_W = 7.0

@@ -6,7 +6,7 @@ The paper uses the CogSci two-column template (Times, 10 pt). A column is 3.33 i
 
 ## Encoding
 - **Colour means player (method) and nothing else.** Human, LLM only, coding agent. A model varied within "LLM only" (Opus 5.5 vs Fable 5.2) is a shade of the same blue; the model goes in the legend.
-- In diagrams, game actions and other non-player things are drawn in neutral ink and greys (`INK`, `MUTED`, `PANEL_*`, `HIDDEN_FILL`), never a player colour.
+- Figures are in colour. In diagrams of the game, the four actions use the game's own button colours (`ACTION_COLOR`, `ACTION_TINT`, `GAME_*` in `palette.py`) so they match the screenshot. Those colours are for the game's actions only and never stand for a player in a plot.
 - **Line style shows a condition**: solid when available, dashed `(0, (4, 2))` when not.
 - **Reference arms (Bayes-optimal, full information) are grey `#7F7F7F`, dotted, and flat horizontal lines.** Never draw them as a curve.
 - **Mark a crashed or failed run with an `✕`** in its player's colour.
