@@ -42,6 +42,14 @@ BLUEPRINT_COLOR = {
     "always_ask": REFERENCE,
 }
 
+# Blueprint game actions (the game's own button colours; also used in fig_blueprint_game_flow.py)
+BLUEPRINT_ACTION = {
+    "teacher": "#6366f1",   # indigo: Ask Teacher button / teacher-placed block
+    "hit": "#10b981",       # emerald: correct guess
+    "miss": "#f43f5e",      # rose: wrong guess
+    "ask": "#f59e0b",       # amber: ask cost
+}
+
 # --- line styles ---------------------------------------------------------------
 REF_STYLE = dict(color=REFERENCE, linestyle=":", linewidth=1.4)
 DASHED = (0, (4, 2))
