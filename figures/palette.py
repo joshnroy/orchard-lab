@@ -28,6 +28,20 @@ PLAYER_LABEL = {
 }
 PLAYER_ORDER = ["LLM only (claude-fable-5-2, effort high)", "LLM only", "Coding agent", "Human"]
 
+# --- Blueprint (COS 597B) methods ------------------------------------------------
+# Human and Claude self-play reuse the colours above. The mixed Claude/GPT pairs are
+# shades of purple: dark when Opus teaches, light when Astra teaches.
+MIXED_OPUS_ASTRA = "#5B3A9B"   # Opus 5.5 teacher -> GPT-6-Astra learner
+MIXED_ASTRA_OPUS = "#9B7FD4"   # GPT-6-Astra teacher -> Opus 5.5 learner
+BLUEPRINT_COLOR = {
+    "human": HUMAN,
+    "opus": LLM_OPUS,
+    "fable": "#5B9BD5",   # a more saturated light blue than LLM_FABLE (validator chroma floor)
+    "opus_astra": MIXED_OPUS_ASTRA,
+    "astra_opus": MIXED_ASTRA_OPUS,
+    "always_ask": REFERENCE,
+}
+
 # --- line styles ---------------------------------------------------------------
 REF_STYLE = dict(color=REFERENCE, linestyle=":", linewidth=1.4)
 DASHED = (0, (4, 2))
